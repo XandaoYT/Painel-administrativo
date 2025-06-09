@@ -1,0 +1,10 @@
+body {
+   
+    background: 
+    url('https://cdn-wcsm.alura.com.br/2025/04/sistema-codigo-binario.png');
+    background-size: cover; /* cobre toda a area */
+    color: var(--light-color);/* cor do texto */
+    padding: 0% 0;/* aplica em cima e embaixo 60px no X e 0 no Y*/
+    /*text-align: center;*/
+}
+
