@@ -14,13 +14,13 @@
             $title = '<i class="bi bi-emoji-angry"></i> Ops!</h4>';
         } elseif($_SESSION['tipo_alerta'] == 'success') {
             $alert = 'alert-success';
-            $title = '<i class="bi bi-emoji-smile"></i> Sucesso!</h4>';
+            $title = '<i class="bi bi-emoji-heart-eyes"></i> Sucesso!</h4>';
         } else {
             $alert = 'alert-warning';
             $title = '<i class="bi bi-emoji-frown"></i> Atenção!</h4>';
         }
         echo'
-        <div class="container">
+        <div class="container-fluid">
            <div class="alert ' .$alert.' alert-dismissible fade show" role="alert">
            <h4 class="alert-heading">
               ' . $title . '

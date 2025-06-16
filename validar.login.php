@@ -1,5 +1,6 @@
 <?php
 
+
 //Verificar se o formulario foi enviado
 if ($_POST) {
     require("conn.php");
@@ -14,7 +15,7 @@ if ($_POST) {
         SELECT * 
         FROM usuario
         WHERE email = :email 
-        AND senha = :senha
+        AND senha = sha1(:senha)
         ";
     
         // Preparar a consulta
@@ -29,8 +30,18 @@ if ($_POST) {
 
         // Verificar se o usuario foi encontrado
         if ($stmt->rowCount() > 0) {
-           
+           // Cria uma variavel de sessao para indicar que o usuario esta autenticado
             $_SESSION['autenticado'] = true;
+            $dados = $stmt->fetch(PDO::FETCH_OBJ);
+            // Explode o nome completo para obter o primeiro e o ultimo nome
+            $nome_completo = explode(" ",$dados->nome);
+            // [0] => Primeiro nome
+            // [end] => Segundo nome
+            $_SESSION['nome_usuario'] = $nome_completo[0] . " " . end($nome_completo);
+            // [0][0] => Primeira letra do primeiro nome
+            // [end][0] => Primeira letra do ultimo nome
+            $_SESSION['sigla_usuario'] = strtoupper($nome_completo[0][0] . end($nome_completo))[0];
+            
             // Redirecionar para pagina de painel administrativo
             header("Location: ./index.php");
         } else {
