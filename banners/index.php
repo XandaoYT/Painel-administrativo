@@ -75,10 +75,10 @@ require_once("../verificar-autenticacao.php");
                                     <td>' . $item->titulo . '</td>
                                     <td>' . $item->subtitulo . '</td>
                                     <td style="text-align:center">
-                                        <a href="/banners/formulario.php" class="btn btn-outline-info  rounded-pill">
+                                        <a href="/banners/formulario.php?id=' . $item->id_banner . '" class="btn btn-outline-info  rounded-pill">
                                             <i class="bi bi-pencil"></i>
                                         </a>
-                                        <a href="/banners/remover.php"
+                                        <a href="/banners/remover.php?id=' . $item->id_banner . '" class="btn btn-outline-danger  rounded-pill"
                                             class="btn btn-outline-danger  rounded-pill">
                                             <i class="bi bi-trash"></i>
                                         </a>

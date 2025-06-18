@@ -2,6 +2,41 @@
  //verificar se o login  foi realizado
 require_once("../verificar-autenticacao.php"); 
 
+// Verificar se o ID do banner foi passado
+$id_banner = isset($_GET['id']) ? intval($_GET['id']) : null;
+
+if (is_numeric($id_banner)) {
+    require("../conn.php");
+
+    // Preparar a consulta
+    $sql = "
+    SELECT * 
+    FROM banners 
+    WHERE id_banner = :id_banner";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindParam(':id_banner', $id_banner, PDO::PARAM_INT);
+
+    // Executar a consulta
+    $stmt->execute();
+
+    // Verificar se o banner foi encontrado
+    if ($stmt->rowCount() > 0) {
+        $item = $stmt->fetch(PDO::FETCH_OBJ);
+        // Preencher os campos do formulário com os dados do banner
+        $id_banner = $item->id_banner;
+        $titulo = $item->titulo;
+        $subtitulo = $item->subtitulo;
+        $imagem = $item->imagem;
+
+    } else {
+        // Redirecionar para a lista de banners se o ID não for encontrado
+        $_SESSION[ 'tipo_alerta'] = "warning";
+        $_SESSION[ 'mensagem_alerta'] = "Banner não encontrado.";
+        header("Location: /banners");
+        exit;
+    }
+} 
+
 
 ?>
 
@@ -38,18 +73,18 @@ require_once("../verificar-autenticacao.php");
                             <div class="row md-3">
                                 <div class="col-md-2">
                                     <label for="id" class="form-label">Id</label>
-                                    <input type="text" class="form-control" id="id_banner" name="id_banner" readonly>
+                                    <input type="text" class="form-control" id="id_banner" name="id_banner" readonly value="<?php echo isset($item) ? $item->id_banner : null;?>">
 
                                 </div>
                                 <div class="col-md-10">
                                     <label for="Titulo" class="form-label">Titulo</label>
-                                    <input type="text" class="form-control" id="titulo" name="titulo" required>
+                                    <input type="text" class="form-control" id="titulo" name="titulo" required value="<?php echo isset($item) ? $item->titulo : null;?>">
                                 </div>
                             </div>
                             <div class="row md-3">
                                 <div class="col-md-12">
                                     <label for="id" class="form-label">SubTitulo</label>
-                                    <input type="text" class="form-control" id="subtitulo" name="subtitulo" required>
+                                    <input type="text" class="form-control" id="subtitulo" name="subtitulo" required value="<?php echo isset($item) ? $item->subtitulo : null;?>">
                                 </div>
 
                             </div>
@@ -60,17 +95,12 @@ require_once("../verificar-autenticacao.php");
 
                                 </div>
                                 <div class="col-md-6">
-                                    <img src="https:/placehold.co/100x80" alt="imagem do banner" class="img-fluid  mt-3"
-                                        id="preview-imagem">
+                                    <img width="300" src="<?php echo isset($item) ? "/banners/imagens/$item->imagem" : "https:/placehold.co/100x80?text=Sem+imagem";?>" alt="imagem do banner" 
+                                    class="img-fluid  mt-3" id="preview-imagem">
                                 </div>
                             </div>
-
-
-
                         </form>
                     </div>
-
-
 
                     <div class="card-footer">
                         <a href="/banners" class="btn  btn-outline-danger  rounded-pill">

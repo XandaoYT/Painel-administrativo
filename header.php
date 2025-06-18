@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <!-- Logotipo à esquerda -->
         <a class="navbar-brand" href="#">
-            <img src="imagens/logo_senac.png" alt="Logotipo" height="50" class="d-inline-block align-text-top">
+            <img src="/imagens/logo_senac.png" alt="Logotipo" height="50" class="d-inline-block align-text-top">
 
         </a>
         <!-- Usuário à direita -->
